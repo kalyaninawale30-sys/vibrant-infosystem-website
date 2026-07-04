@@ -1,4 +1,16 @@
-import { HashRouter, Routes, Route, Link, NavLink, useLocation } from "react-router";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Autoplay, FreeMode } from "swiper/modules";
+
+import "swiper/css";
+import {
+  HashRouter,
+  Routes,
+  Route,
+  Link,
+  NavLink,
+  useLocation,
+  useParams,
+} from "react-router";
 import { useState, useEffect, useRef } from "react";
 import {
   Menu, X, ArrowRight, Phone, Mail, MapPin, Star, Users, Award,
@@ -280,7 +292,7 @@ function Footer() {
             © 2025 Vibrant Infosystem. All rights reserved.
           </p>
           <div className="flex gap-5">
-            {["Privacy Policy", "Terms of Service", "Sitemap"].map(t => (
+            {["Privacy Policy", "Terms of Service", "Sitemap"].map((t: any) => (
               <a key={t} href="#" className="text-gray-500 text-xs hover:text-gray-300 transition-colors"
                 style={{ fontFamily: "Inter, sans-serif" }}>{t}</a>
             ))}
@@ -307,7 +319,21 @@ function WAButton() {
 /* ═══════════════════════════════════════════════
    SHARED: SECTION BADGE + TITLE
 ═══════════════════════════════════════════════ */
-function SectionHead({ badge, title, sub, light = false, center = true }) {
+type SectionHeadProps = {
+  badge?: string;
+  title: string;
+  sub?: string;
+  light?: boolean;
+  center?: boolean;
+};
+
+function SectionHead({
+  badge,
+  title,
+  sub,
+  light = false,
+  center = true,
+}: SectionHeadProps) {
   return (
     <div className={`mb-14 ${center ? "text-center" : ""}`}>
       {badge && (
@@ -333,7 +359,13 @@ function SectionHead({ badge, title, sub, light = false, center = true }) {
 /* ═══════════════════════════════════════════════
    SHARED: PAGE HERO BANNER
 ═══════════════════════════════════════════════ */
-function PageBanner({ title, sub, crumb }) {
+type PageBannerProps = {
+  title: string;
+  sub?: string;
+  crumb: string;
+};
+
+function PageBanner({ title, sub, crumb }: PageBannerProps) {
   return (
     <section className="relative py-28 overflow-hidden"
       style={{ background: `linear-gradient(135deg, ${NAVY} 0%, ${NAVY2} 50%, #0f2060 100%)` }}>
@@ -381,13 +413,25 @@ function StatsBar() {
     <section style={{ background: NAVY }} className="py-14">
       <div className="max-w-[1280px] mx-auto px-5 lg:px-8 grid grid-cols-2 lg:grid-cols-4 gap-8">
         {stats.map(({ I, val, label }) => (
-          <div key={label} className="flex flex-col items-center text-center gap-2">
-            <div className="w-12 h-12 rounded-xl flex items-center justify-center"
+          <div
+  key={label}
+  className="rounded-2xl border p-8 flex flex-col items-center text-center gap-4 transition-all hover:-translate-y-1 hover:border-orange-500/30"
+  style={{
+    background: "rgba(255,255,255,0.04)",
+    borderColor: "rgba(255,255,255,0.08)",
+  }}
+>
+            <div
+  className="w-16 h-16 rounded-2xl flex items-center justify-center"
               style={{ background: "rgba(249,115,22,0.15)" }}>
               <I size={22} style={{ color: ORANGE }} />
             </div>
             <div className="text-[34px] font-extrabold text-white leading-none"
               style={{ fontFamily: "Poppins, sans-serif" }}>{val}</div>
+              <div
+  className="w-10 h-1 rounded-full"
+  style={{ background: ORANGE }}
+></div>
             <div className="text-gray-400 text-sm" style={{ fontFamily: "Inter, sans-serif" }}>{label}</div>
           </div>
         ))}
@@ -411,13 +455,14 @@ const COURSES = [
   { I: Layers, title: "Python Programming", desc: "Fundamentals to advanced Python — OOP, APIs and automation.", dur: "3 months", level: "Beginner", color: "#14B8A6", tags: ["Python", "OOP", "Flask"], cat: "Dev" },
 ];
 
-function CourseCard({ c }) {
+function CourseCard({ c }: { c: any }) {
   const Icon = c.I;
   return (
     <div className="bg-white rounded-2xl border flex flex-col overflow-hidden hover:shadow-xl transition-all duration-300 hover:-translate-y-1 group"
       style={{ borderColor: "rgba(13,27,62,0.08)" }}>
       <div className="p-6 flex-1">
-        <div className="w-11 h-11 rounded-xl flex items-center justify-center mb-4"
+      <div
+  className="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-5"
           style={{ background: `${c.color}18` }}>
           <Icon size={22} style={{ color: c.color }} />
         </div>
@@ -427,12 +472,21 @@ function CourseCard({ c }) {
           <span className="flex items-center gap-1"><Clock size={11} />{c.dur}</span>
           <span className="flex items-center gap-1"><Target size={11} />{c.level}</span>
         </div>
-        <div className="flex flex-wrap gap-1.5">
-          {c.tags.map(t => (
-            <span key={t} className="text-[11px] px-2 py-0.5 rounded-full font-medium"
-              style={{ background: `${c.color}14`, color: c.color, fontFamily: "Inter, sans-serif" }}>{t}</span>
-          ))}
-        </div>
+<div className="flex flex-wrap gap-1.5">
+  {c.tags.map((t: string) => (
+    <span
+      key={t}
+      className="text-[11px] px-2 py-0.5 rounded-full font-medium"
+      style={{
+        background: `${c.color}14`,
+        color: c.color,
+        fontFamily: "Inter, sans-serif",
+      }}
+    >
+      {t}
+    </span>
+  ))}
+</div>
       </div>
       <div className="px-6 pb-5 pt-2 border-t" style={{ borderColor: "rgba(13,27,62,0.06)" }}>
         <Link to="/courses"
@@ -506,7 +560,9 @@ function CTABanner() {
 /* ═══════════════════════════════════════════════
    LAYOUT WRAPPER
 ═══════════════════════════════════════════════ */
-function Layout({ children }) {
+import { ReactNode } from "react";
+
+function Layout({ children }: { children: ReactNode }) {
   const { pathname } = useLocation();
   useEffect(() => { window.scrollTo({ top: 0, behavior: "instant" }); }, [pathname]);
   return (
@@ -698,9 +754,36 @@ function HomePage() {
         <div className="max-w-[1280px] mx-auto px-5 lg:px-8">
           <SectionHead badge="Our Courses" title="Explore Our Top Courses"
             sub="Comprehensive, industry-aligned programs taught by working professionals with live project experience." />
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {COURSES.slice(0, 6).map(c => <CourseCard key={c.title} c={c} />)}
-          </div>
+          <Swiper
+  modules={[Autoplay, FreeMode]}
+  spaceBetween={24}
+  slidesPerView={3}
+  loop={true}
+  freeMode={true}
+  speed={6000}
+  autoplay={{
+    delay: 1,
+    disableOnInteraction: false,
+    pauseOnMouseEnter: true,
+  }}
+  breakpoints={{
+    320: {
+      slidesPerView: 1,
+    },
+    640: {
+      slidesPerView: 2,
+    },
+    1024: {
+      slidesPerView: 3,
+    },
+  }}
+>
+  {[...COURSES, ...COURSES].map((c, index) => (
+    <SwiperSlide key={index}>
+      <CourseCard c={c} />
+    </SwiperSlide>
+  ))}
+</Swiper>
           <div className="text-center mt-12">
             <Link to="/courses"
               className="inline-flex items-center gap-2 px-8 py-4 rounded-xl font-bold text-white hover:brightness-110 transition-all active:scale-95"
@@ -717,19 +800,39 @@ function HomePage() {
           <SectionHead badge="Your Path" title="The Journey to Your Dream Job"
             sub="A structured, outcome-focused roadmap that takes you from enrollment to employment." light />
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {journey.map(({ n, I, t, d }) => (
+          {journey.map(({n, I, t, d }) => (
               <div key={n}
                 className="relative p-7 rounded-2xl border group hover:border-orange-500/30 transition-all"
                 style={{ background: "rgba(255,255,255,0.04)", borderColor: "rgba(255,255,255,0.08)" }}>
-                <div className="flex items-center gap-4 mb-3">
-                  <div className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0"
-                    style={{ background: "rgba(249,115,22,0.15)" }}>
-                    <I size={22} style={{ color: ORANGE }} />
-                  </div>
-                  <span className="text-4xl font-black opacity-15 text-white" style={{ fontFamily: "Poppins, sans-serif" }}>{n}</span>
-                </div>
-                <h3 className="font-bold text-white mb-1.5" style={{ fontFamily: "Poppins, sans-serif" }}>{t}</h3>
-                <p className="text-gray-400 text-sm leading-relaxed" style={{ fontFamily: "Inter, sans-serif" }}>{d}</p>
+                <div
+  key={t}
+  className="p-7 rounded-2xl border group hover:border-orange-500/30 transition-all text-center"
+  style={{
+    background: "rgba(255,255,255,0.04)",
+    borderColor: "rgba(255,255,255,0.08)",
+  }}
+>
+  <div
+    className="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-5"
+    style={{ background: "rgba(249,115,22,0.15)" }}
+  >
+    <I size={26} style={{ color: ORANGE }} />
+  </div>
+
+  <h3
+    className="font-bold text-white mb-2"
+    style={{ fontFamily: "Poppins, sans-serif" }}
+  >
+    {t}
+  </h3>
+
+  <p
+    className="text-gray-400 text-sm leading-relaxed"
+    style={{ fontFamily: "Inter, sans-serif" }}
+  >
+    {d}
+  </p>
+</div>
               </div>
             ))}
           </div>
@@ -1085,12 +1188,15 @@ function PlacementsTrainingPage() {
           <SectionHead badge="Placement Services" title="Your Dream Job is Our Goal" sub="Comprehensive placement support from day one — resume to offer letter." />
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {services.map(({ I, t, d }) => (
-              <div key={t} className="p-6 rounded-2xl border hover:shadow-lg transition-all group" style={{ borderColor: "rgba(13,27,62,0.08)" }}>
-                <div className="w-12 h-12 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform" style={{ background: "rgba(249,115,22,0.1)" }}>
+             <div
+  key={t}
+  className="p-7 rounded-2xl border hover:shadow-lg transition-all group text-center" style={{ borderColor: "rgba(13,27,62,0.08)" }}>
+  <div
+  className="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-5 group-hover:scale-110 transition-transform" style={{ background: "rgba(249,115,22,0.1)" }}>
                   <I size={22} style={{ color: ORANGE }} />
                 </div>
-                <h3 className="font-bold mb-2" style={{ fontFamily: "Poppins, sans-serif", color: NAVY }}>{t}</h3>
-                <p className="text-gray-500 text-sm leading-relaxed" style={{ fontFamily: "Inter, sans-serif" }}>{d}</p>
+               <h3 className="font-bold text-xl mb-3" style={{ fontFamily: "Poppins, sans-serif", color: NAVY }}>{t}</h3>
+               <p className="text-gray-500 text-sm leading-7 max-w-[270px] mx-auto"style={{ fontFamily: "Inter, sans-serif" }}>{d}</p>
               </div>
             ))}
           </div>
@@ -1121,18 +1227,30 @@ function PlacementsTrainingPage() {
           <SectionHead badge="Corporate Training" title="Enterprise Upskilling Solutions" sub="Partner with us to future-proof your workforce with cutting-edge technology training." light />
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mb-14">
             {corpServices.map(({ I, t, d }) => (
-              <div key={t} className="p-6 rounded-2xl border" style={{ background: "rgba(255,255,255,0.04)", borderColor: "rgba(255,255,255,0.08)" }}>
-                <div className="w-11 h-11 rounded-xl flex items-center justify-center mb-4" style={{ background: "rgba(249,115,22,0.15)" }}>
+             <div
+  key={t}
+  className="p-7 rounded-2xl border text-center" style={{ background: "rgba(255,255,255,0.04)", borderColor: "rgba(255,255,255,0.08)" }}>
+                <div
+  className="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-5"
+  style={{ background: "rgba(249,115,22,0.15)" }}
+>
                   <I size={22} style={{ color: ORANGE }} />
                 </div>
-                <h3 className="font-bold text-white mb-2" style={{ fontFamily: "Poppins, sans-serif" }}>{t}</h3>
-                <p className="text-gray-400 text-sm leading-relaxed" style={{ fontFamily: "Inter, sans-serif" }}>{d}</p>
+              <h3 className="font-bold text-white text-xl mb-3"style={{ fontFamily: "Poppins, sans-serif" }}>{t}</h3>
+               <p className="text-gray-400 text-sm leading-7 max-w-[270px] mx-auto"style={{ fontFamily: "Inter, sans-serif" }}>{d}</p>
               </div>
             ))}
           </div>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 border-t pt-12" style={{ borderColor: "rgba(255,255,255,0.07)" }}>
+       <div className="grid grid-cols-2 md:grid-cols-4 gap-6 border-t pt-12" style={{ borderColor: "rgba(255,255,255,0.07)" }}>   
             {[["200+", "Corporates Trained"], ["5000+", "Employees Upskilled"], ["40+", "Tech Domains Covered"], ["4.8 / 5", "Client Satisfaction"]].map(([v, l]) => (
-              <div key={l} className="text-center">
+  <div
+  key={l}
+  className="text-center rounded-2xl border p-6 transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:border-orange-500/40 cursor-pointer"
+  style={{
+    background: "rgba(255,255,255,0.04)",
+    borderColor: "rgba(255,255,255,0.08)",
+  }}
+>
                 <div className="text-3xl font-extrabold" style={{ color: ORANGE, fontFamily: "Poppins, sans-serif" }}>{v}</div>
                 <div className="text-gray-400 text-sm mt-1" style={{ fontFamily: "Inter, sans-serif" }}>{l}</div>
               </div>
@@ -1182,14 +1300,62 @@ function PlacementsTrainingPage() {
    ║            PAGE: BLOG                     ║
    ╚═══════════════════════════════════════════╝ */
 function BlogPage() {
-  const posts = [
-    { t: "Top 10 Data Science Skills Employers Look For in 2025", cat: "Data Science", date: "Jun 15, 2025", read: "5 min read", e: "Discover the must-have data science skills that top companies are actively seeking in new hires this year.", c: "#3B82F6" },
-    { t: "How to Land Your First DevOps Job Without Prior Experience", cat: "DevOps", date: "Jun 10, 2025", read: "7 min read", e: "A step-by-step guide to breaking into DevOps — from the right tools to building a compelling portfolio.", c: "#10B981" },
-    { t: "AI vs Machine Learning: What Is the Actual Difference?", cat: "AI", date: "Jun 5, 2025", read: "4 min read", e: "We clarify the often-confused terms AI and Machine Learning with real examples and career guidance.", c: "#8B5CF6" },
-    { t: "Why Full Stack Development Is the Most In-Demand Skill of 2025", cat: "Full Stack", date: "May 28, 2025", read: "6 min read", e: "Full stack developers are in high demand. Here is why and how you can become one in just 8 months.", c: ORANGE },
-    { t: "Cybersecurity Career Guide: Paths, Certifications and Salaries", cat: "Cyber Security", date: "May 20, 2025", read: "8 min read", e: "Everything you need to know about building a cybersecurity career from scratch including top certifications.", c: "#EF4444" },
-    { t: "Cloud Computing with AWS: The Complete Beginner Roadmap", cat: "Cloud", date: "May 12, 2025", read: "6 min read", e: "Start your cloud journey with our comprehensive guide to AWS services, pricing and career paths.", c: "#06B6D4" },
-  ];
+const posts = [
+  {
+    slug: "data-science-skills",
+    t: "Top 10 Data Science Skills Employers Look For in 2025",
+    cat: "Data Science",
+    date: "Jun 15, 2025",
+    read: "5 min read",
+    e: "Discover the must-have data science skills that top companies are actively seeking in new hires this year.",
+    c: "#3B82F6"
+  },
+  {
+    slug: "first-devops-job",
+    t: "How to Land Your First DevOps Job Without Prior Experience",
+    cat: "DevOps",
+    date: "Jun 10, 2025",
+    read: "7 min read",
+    e: "A step-by-step guide to breaking into DevOps — from the right tools to building a compelling portfolio.",
+    c: "#10B981"
+  },
+  {
+    slug: "ai-vs-machine-learning",
+    t: "AI vs Machine Learning: What Is the Actual Difference?",
+    cat: "AI",
+    date: "Jun 5, 2025",
+    read: "4 min read",
+    e: "We clarify the often-confused terms AI and Machine Learning with real examples and career guidance.",
+    c: "#8B5CF6"
+  },
+  {
+    slug: "full-stack-development",
+    t: "Why Full Stack Development Is the Most In-Demand Skill of 2025",
+    cat: "Full Stack",
+    date: "May 28, 2025",
+    read: "6 min read",
+    e: "Full stack developers are in high demand. Here is why and how you can become one in just 8 months.",
+    c: ORANGE
+  },
+  {
+    slug: "cyber-security-career",
+    t: "Cybersecurity Career Guide: Paths, Certifications and Salaries",
+    cat: "Cyber Security",
+    date: "May 20, 2025",
+    read: "8 min read",
+    e: "Everything you need to know about building a cybersecurity career from scratch including top certifications.",
+    c: "#EF4444"
+  },
+  {
+    slug: "aws-cloud-roadmap",
+    t: "Cloud Computing with AWS: The Complete Beginner Roadmap",
+    cat: "Cloud",
+    date: "May 12, 2025",
+    read: "6 min read",
+    e: "Start your cloud journey with our comprehensive guide to AWS services, pricing and career paths.",
+    c: "#06B6D4"
+  },
+];
 
   return (
     <>
@@ -1198,7 +1364,7 @@ function BlogPage() {
       <section className="py-24 bg-white">
         <div className="max-w-[1280px] mx-auto px-5 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {posts.map(({ t, cat, date, read, e, c }) => (
+           {posts.map(({ slug, t, cat, date, read, e, c }) => (
               <article key={t} className="rounded-2xl border overflow-hidden hover:shadow-xl transition-all duration-300 hover:-translate-y-1 group" style={{ borderColor: "rgba(13,27,62,0.08)" }}>
                 {/* Thumbnail */}
                 <div className="h-48 relative overflow-hidden flex items-center justify-center"
@@ -1218,9 +1384,13 @@ function BlogPage() {
                   </div>
                   <h3 className="font-bold text-[15px] leading-snug mb-3 group-hover:text-orange-500 transition-colors" style={{ fontFamily: "Poppins, sans-serif", color: NAVY }}>{t}</h3>
                   <p className="text-gray-500 text-sm leading-relaxed mb-5" style={{ fontFamily: "Inter, sans-serif" }}>{e}</p>
-                  <button className="flex items-center gap-1.5 text-sm font-semibold hover:gap-2.5 transition-all" style={{ color: ORANGE, fontFamily: "Inter, sans-serif" }}>
-                    Read Article <ArrowRight size={13} />
-                  </button>
+                  <Link
+to={`/blog/${slug}`}
+  className="flex items-center gap-1.5 text-sm font-semibold hover:gap-2.5 transition-all"
+  style={{ color: ORANGE, fontFamily: "Inter, sans-serif" }}
+>
+  Read Article <ArrowRight size={13} />
+</Link>
                 </div>
               </article>
             ))}
@@ -1250,6 +1420,103 @@ function BlogPage() {
   );
 }
 
+function BlogArticlePage() {
+  const { slug } = useParams();
+
+  return (
+    <>
+      <PageBanner
+        title="Top 10 Data Science Skills Employers Look For in 2025"
+        sub="Everything you need to know before starting your Data Science career."
+        crumb="Blog Article"
+      />
+
+      <section className="py-20 bg-white">
+        <div className="max-w-4xl mx-auto px-5">
+
+          <div
+            className="h-[420px] rounded-2xl mb-10 flex items-center justify-center"
+            style={{
+              background: `linear-gradient(135deg, ${NAVY} 0%, ${NAVY2} 100%)`,
+            }}
+          >
+            <span
+              className="text-8xl font-black text-white opacity-10"
+              style={{ fontFamily: "Poppins, sans-serif" }}
+            >
+              DS
+            </span>
+          </div>
+
+          <h1
+            className="text-4xl font-extrabold mb-6"
+            style={{
+              color: NAVY,
+              fontFamily: "Poppins, sans-serif",
+            }}
+          >
+            Top 10 Data Science Skills Employers Look For in 2025
+          </h1>
+
+          <div
+            className="flex gap-5 text-sm text-gray-500 mb-8"
+            style={{ fontFamily: "Inter, sans-serif" }}
+          >
+            <span>📅 June 15, 2025</span>
+            <span>⏱️ 5 min read</span>
+          </div>
+
+          <p className="text-gray-600 leading-8 mb-6">
+            Data Science continues to be one of the highest-paying careers in
+            the technology industry. Companies are actively hiring candidates
+            with practical skills in Python, SQL, Machine Learning, Statistics,
+            Data Visualization and Artificial Intelligence.
+          </p>
+
+          <h2
+            className="text-2xl font-bold mt-10 mb-5"
+            style={{
+              color: NAVY,
+              fontFamily: "Poppins, sans-serif",
+            }}
+          >
+            Top Skills Every Data Scientist Needs
+          </h2>
+
+          <ul className="list-disc pl-6 space-y-3 text-gray-600 leading-7">
+            <li>Python Programming</li>
+            <li>SQL & Database Management</li>
+            <li>Machine Learning</li>
+            <li>Deep Learning</li>
+            <li>Statistics & Mathematics</li>
+            <li>Power BI / Tableau</li>
+            <li>Data Cleaning</li>
+            <li>Communication Skills</li>
+          </ul>
+
+          <p className="mt-8 text-gray-600 leading-8">
+            Building real-world projects and maintaining a strong portfolio will
+            significantly improve your chances of getting hired by top IT
+            companies.
+          </p>
+
+          <Link
+            to="/blog"
+            className="inline-flex items-center gap-2 mt-10 px-7 py-3 rounded-xl text-white font-bold"
+            style={{
+              background: ORANGE,
+              fontFamily: "Inter, sans-serif",
+            }}
+          >
+            ← Back to Blog
+          </Link>
+
+        </div>
+      </section>
+    </>
+  );
+}
+
 /* ╔═══════════════════════════════════════════╗
    ║            PAGE: CONTACT                  ║
    ╚═══════════════════════════════════════════╝ */
@@ -1257,8 +1524,21 @@ function ContactPage() {
   const [form, setForm] = useState({ name: "", phone: "", email: "", course: "", message: "" });
   const [done, setDone] = useState(false);
 
-  function onChange(e) { setForm(p => ({ ...p, [e.target.name]: e.target.value })); }
-  function onSubmit(e) { e.preventDefault(); setDone(true); }
+ function onChange(
+  e: React.ChangeEvent<
+    HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
+  >
+) {
+  setForm((p: any) => ({
+    ...p,
+    [e.target.name]: e.target.value,
+  }));
+}
+
+function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+  e.preventDefault();
+  setDone(true);
+}
 
   return (
     <>
@@ -1390,16 +1670,18 @@ function ContactPage() {
                 </div>
               </div>
 
-              {/* Map placeholder */}
-              <div className="rounded-2xl overflow-hidden" style={{ height: 200, background: `linear-gradient(135deg, ${NAVY} 0%, ${NAVY2} 100%)` }}>
-                <div className="h-full flex flex-col items-center justify-center text-center gap-2">
-                  <div className="w-12 h-12 rounded-xl flex items-center justify-center" style={{ background: "rgba(249,115,22,0.2)" }}>
-                    <MapPin size={24} style={{ color: ORANGE }} />
-                  </div>
-                  <p className="text-white font-bold text-sm" style={{ fontFamily: "Poppins, sans-serif" }}>Vibrant Infosystem</p>
-                  <p className="text-gray-400 text-xs" style={{ fontFamily: "Inter, sans-serif" }}>Tech Park, Pune, Maharashtra</p>
-                </div>
-              </div>
+       {/* Google Map */}
+<div className="rounded-2xl overflow-hidden shadow-lg">
+  <iframe
+    src="https://www.google.com/maps?q=Pune,Maharashtra&output=embed"
+    width="100%"
+    height="200"
+    style={{ border: 0 }}
+    loading="lazy"
+    allowFullScreen
+    referrerPolicy="no-referrer-when-downgrade"
+  ></iframe>
+</div>
             </div>
           </div>
         </div>
@@ -1421,7 +1703,19 @@ export default function App() {
         <Route path="/internship-projects" element={<Layout><InternshipProjectsPage /></Layout>} />
         <Route path="/placements-training" element={<Layout><PlacementsTrainingPage /></Layout>} />
         <Route path="/blog" element={<Layout><BlogPage /></Layout>} />
+        <Route
+  path="/blog/:slug"
+  element={
+    <Layout>
+      <BlogArticlePage />
+    </Layout>
+  }
+/>
         <Route path="/contact" element={<Layout><ContactPage /></Layout>} />
+      <Route
+  path="/blog/:slug"
+  element={<Layout><BlogArticlePage /></Layout>}
+/>
       </Routes>
     </HashRouter>
   );
